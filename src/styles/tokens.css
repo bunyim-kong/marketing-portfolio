@@ -1,0 +1,35 @@
+:root {
+  color-scheme: only light;
+  --bg: #fff;
+  --panel: #f5f5f4;
+  --card: #fff;
+  --ink: #46332e;
+  --muted: #65534e;
+  --line: #e6e6e3;
+  --accent: #b4543a;
+  --on-accent: #fff;
+  --accent-hover: #943f29;
+  --accent-panel: #f9eee7;
+  --shadow: 0 8px 26px rgb(70 51 46 / 6%);
+  --shadow-lift: 0 14px 30px rgb(70 51 46 / 9%);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, sans-serif;
+  --container-width: 1120px;
+  --gutter: 24px;
+  --card-radius: 18px;
+  --section-space: 88px;
+}
+
+@media (width <= 900px) {
+  :root {
+    --section-space: 70px;
+  }
+}
+
+@media (width < 640px) {
+  :root {
+    --gutter: 18px;
+    --section-space: 58px;
+  }
+}

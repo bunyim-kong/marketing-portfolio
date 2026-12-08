@@ -1,0 +1,87 @@
+.work__screenshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.work__screenshots .tile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  background: #fbf8f4;
+}
+
+.work__screenshots .media {
+  min-height: 210px;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: #e8ded2;
+}
+
+.work__screenshots .media img {
+  padding: 12px;
+}
+
+.work__screenshots .tile__caption {
+  align-self: center;
+  padding: clamp(16px, 2.2vw, 28px);
+}
+
+.work__screenshots .tile__title {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+}
+
+.work__film-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 40px;
+  padding: clamp(20px, 4vw, 46px);
+  border-radius: var(--card-radius);
+  background: #382c29;
+  color: #fff8ef;
+}
+
+.work__film-list h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  max-width: 10ch;
+}
+
+.work__film-list ul { list-style: none; margin: 0; padding: 0; }
+.work__film-list li + li { border-top: 1px solid #695751; }
+.work__film-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  text-decoration: none;
+}
+.work__film-list small { color: #eacdbd; }
+.work__film-list a:hover span:nth-child(2) { text-decoration: underline; }
+.work__play {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ad9283;
+  border-radius: 50%;
+  font-size: .8rem;
+}
+
+@media (width < 850px) {
+  .work__screenshots .tile { grid-template-columns: 1fr; }
+  .work__screenshots .media { min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+@media (width < 640px) {
+  .work__screenshots, .work__film-list { grid-template-columns: minmax(0, 1fr); }
+  .work__screenshots .tile { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+  .work__screenshots .media { aspect-ratio: auto; min-height: 150px; }
+  .work__film-list h3 { max-width: none; }
+  .work__film-list a { grid-template-columns: auto minmax(0,1fr); gap: 0 12px; }
+  .work__film-list small { grid-column: 2; }
+}

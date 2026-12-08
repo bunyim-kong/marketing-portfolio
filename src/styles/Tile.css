@@ -1,0 +1,69 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--card);
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.tile .media {
+  border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tile__caption {
+  padding: 17px 18px 20px;
+}
+
+.tile__title {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.tile__detail {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.tile--linked:hover .tile__title {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.tile__play {
+  position: absolute;
+  z-index: 2;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.media__fallback .tile__play {
+  position: relative;
+  inset: auto;
+  transform: none;
+}
+
+.tile__play::before {
+  margin-left: 3px;
+  border-block: 7px solid transparent;
+  border-left: 11px solid currentColor;
+  content: "";
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+  }
+}

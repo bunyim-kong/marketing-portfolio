@@ -1,0 +1,95 @@
+.media {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--panel);
+}
+
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media__fallback {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.media__label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.media--portrait {
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  border-radius: 200px 200px var(--card-radius) var(--card-radius);
+}
+
+.media--portrait.media--placeholder {
+  background:
+    radial-gradient(ellipse at 50% 90%, var(--panel), transparent 65%),
+    linear-gradient(150deg, color-mix(in srgb, var(--accent) 12%, var(--panel)), var(--panel));
+}
+
+/* An inset arch keeps the portrait frame recognizable before the photo is added. */
+.media--portrait.media--placeholder::before {
+  position: absolute;
+  inset: 13px;
+  border: 1px solid color-mix(in srgb, var(--accent) 23%, var(--line));
+  border-radius: 190px 190px 10px 10px;
+  content: "";
+}
+
+.media__mark {
+  color: var(--accent);
+  font: italic clamp(4.2rem, 9vw, 7rem) / 0.94 var(--serif);
+  letter-spacing: -0.11em;
+  padding-right: 0.11em;
+}
+
+.media--screenshot {
+  aspect-ratio: 4 / 3;
+}
+
+.media--screenshot img {
+  object-fit: contain;
+}
+
+.media--video {
+  aspect-ratio: 16 / 9;
+}
+
+.media--screenshot.media--placeholder {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--panel) 0 12px,
+    color-mix(in srgb, var(--line) 38%, var(--panel)) 12px 13px
+  );
+}
+
+.media--screenshot .media__label {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+.media--video.media--placeholder {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    color-mix(in srgb, var(--accent) 13%, var(--panel)),
+    var(--panel) 75%
+  );
+}

@@ -1,0 +1,21 @@
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--panel {
+  background: var(--panel);
+  border-block: 1px solid var(--line);
+}
+
+.section__title {
+  margin-bottom: 32px;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: -0.055em;
+}
+
+.section__intro {
+  max-width: 59ch;
+  margin-block: -16px 34px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
