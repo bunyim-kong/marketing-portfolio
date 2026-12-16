@@ -8,6 +8,7 @@ export default function Navbar() {
   const [activeId, setActiveId] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const menuButton = useRef(null);
+  const mobileMenu = useRef(null);
   const mobileLinksId = 'mobile-navigation';
 
   useEffect(() => {
@@ -38,21 +39,10 @@ export default function Navbar() {
 
     const desktop = window.matchMedia('(min-width: 760px)');
     const closeOnDesktop = (event) => {
-      if (event.matches) setIsOpen(false);
+      if (event.matches) mobileMenu.current?.close();
     };
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
-        menuButton.current?.focus();
-      }
-    };
-    document.addEventListener('keydown', closeOnEscape);
     desktop.addEventListener('change', closeOnDesktop);
-
-    return () => {
-      document.removeEventListener('keydown', closeOnEscape);
-      desktop.removeEventListener('change', closeOnDesktop);
-    };
+    return () => desktop.removeEventListener('change', closeOnDesktop);
   }, [isOpen]);
 
   function renderLinks(isMobile = false) {
@@ -62,7 +52,7 @@ export default function Navbar() {
           className={id === ids.contact ? 'navbar__contact' : undefined}
           href={`#${id}`}
           aria-current={activeId === id ? 'location' : undefined}
-          onClick={isMobile ? () => setIsOpen(false) : undefined}
+          onClick={isMobile ? () => mobileMenu.current.close() : undefined}
         >
           {label}
         </a>
@@ -81,15 +71,41 @@ export default function Navbar() {
             className="navbar__menu"
             ref={menuButton}
             aria-expanded={isOpen}
+            aria-haspopup="dialog"
             aria-controls={mobileLinksId}
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={() => {
+              mobileMenu.current.showModal();
+              setIsOpen(true);
+            }}
           >
             {nav.menu}
             <span className="navbar__menu-icon" aria-hidden="true" />
           </button>
-          <ul id={mobileLinksId} className="navbar__dropdown" hidden={!isOpen}>
-            {renderLinks(true)}
-          </ul>
+          <dialog
+            id={mobileLinksId}
+            className="navbar__sheet"
+            ref={mobileMenu}
+            aria-labelledby="mobile-navigation-heading"
+            onClose={() => {
+              setIsOpen(false);
+              if (menuButton.current?.getClientRects().length) {
+                menuButton.current.focus({ preventScroll: true });
+              }
+            }}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) event.currentTarget.close();
+            }}
+          >
+            <div className="navbar__sheet-content">
+              <div className="navbar__sheet-header">
+                <h2 id="mobile-navigation-heading" aria-label={nav.label}>{content.brand.name}</h2>
+                <button type="button" className="navbar__close" aria-label="Close menu" onClick={() => mobileMenu.current.close()}>
+                  <span aria-hidden="true">×</span>
+                </button>
+              </div>
+              <ul className="navbar__sheet-links" role="list">{renderLinks(true)}</ul>
+            </div>
+          </dialog>
         </nav>
       </div>
     </header>
