@@ -20,6 +20,7 @@ export default function Contact() {
             >
               <span className="contact__label">{label}</span>
               <span className="contact__value">{value}</span>
+              <span className="contact__arrow" aria-hidden="true">↗</span>
             </a>
           </li>
         ))}

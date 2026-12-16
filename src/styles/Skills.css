@@ -1,26 +1,95 @@
+.skills {
+  --skills-dark: #1f1f1e;
+  --skills-light: #f1eeea;
+  background: var(--skills-light);
+}
+
+.skills .section__title {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  gap: clamp(20px,4vw,60px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.skills__grid .card {
-  padding: 18px 0 0;
-  border: 0;
-  border-top: 2px solid var(--accent);
-  border-radius: 0;
-  box-shadow: none;
-  transform: none;
+.skills__group {
+  --skills-badge: var(--skills-dark);
+  --skills-icon: var(--skills-light);
+  --skills-chip-bg: var(--skills-light);
+  --skills-chip-border: #e3dfd8;
+  display: flex;
+  flex-direction: column;
+  min-height: 290px;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--bg);
+  color: var(--skills-dark);
 }
 
-.skills__chips { margin: 16px 0 0; list-style: none; padding: 0; }
+.skills__group:first-child {
+  --skills-badge: var(--skills-light);
+  --skills-icon: var(--skills-dark);
+  --skills-chip-bg: transparent;
+  --skills-chip-border: #55554f;
+  background: var(--skills-dark);
+  color: var(--skills-light);
+}
+
+.skills__badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--skills-badge);
+  color: var(--skills-icon);
+}
+
+.skills__badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.skills__group h3 {
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.skills__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 5px;
+  margin: auto 0 0;
+  padding: 20px 0 0;
+  list-style: none;
+}
+
 .skills__chips li {
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
+  padding: 7px 12px;
+  border: 1px solid var(--skills-chip-border);
+  border-radius: 100px;
+  background: var(--skills-chip-bg);
+  font-size: 13px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
-.skills__chips li::first-letter { text-transform: uppercase; }
 
-@media (width < 640px) {
-  .skills__grid { grid-template-columns: 1fr; gap: 30px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skills__group { transition: transform 200ms ease; }
+  .skills__group:hover { transform: translateY(-2px); }
+}
+
+@media (768px <= width <= 1024px) {
+  .skills__group { padding: 18px; }
+}
+
+@media (width < 768px) {
+  .skills__grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,7 +1,21 @@
 .footer {
-  padding-block: 20px;
-  border-top: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--muted);
+  padding-block: 18px;
+  background: var(--ink);
+  color: var(--on-accent);
   font-size: 0.875rem;
 }
+
+.footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.footer a { padding-block: 4px; }
+.footer a:hover, .footer a:focus-visible { color: var(--soft); }
+.footer a:focus-visible { outline-color: var(--soft); }
+.footer { border-top: 1px solid var(--line); background: white; color: var(--ink); }
+.footer a:hover, .footer a:focus-visible { color: var(--accent); }
+.footer a:focus-visible { outline-color: var(--accent); }

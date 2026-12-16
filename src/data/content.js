@@ -13,6 +13,7 @@ export const content = {
   ids,
   skip: 'Skip to content',
   brand: {
+    name: 'Pan Somnang',
     initials: 'PS',
     backToTop: 'Pan Somnang, back to top',
   },
@@ -28,9 +29,7 @@ export const content = {
     ],
   },
   hero: {
-    eyebrow: 'Marketing & Social Media · Fashion Model',
-    title: 'Where fashion meets',
-    accent: 'marketing.',
+    title: 'Fashion modeling, social media and brand campaigns.',
     lead: 'I create social media campaigns, short-form video and brand content with international internship experience in Cambodia and Hong Kong.',
     workLink: 'See my work',
     contactLink: "Let's talk",
@@ -41,14 +40,12 @@ export const content = {
     ],
     // Portfolio media lives in public/images. Leave src empty to show a placeholder.
     portrait: {
-      src: '/images/pan-somnang-portrait.webp',
-      alt: 'Pan Somnang standing outdoors beside a tree',
+      src: '/images/pan-somnang-fashion-portrait.jpg',
+      alt: 'Pan Somnang in a black blazer holding a handbag',
       label: 'Add portrait photo',
     },
   },
   about: {
-    title: 'Driven by results',
-    intro: 'Practical experience in social media marketing and cost budgeting that built my communication, analytical and organizational skills.',
     highlights: {
       title: 'Career Highlights',
       cards: [
@@ -82,33 +79,37 @@ export const content = {
     screenshots: [
       {
         title: 'Facebook',
+        badge: 'Meta ads',
         detail: 'I created posters, wrote campaign captions and managed Meta ads.',
         src: '/images/facebook-campaign.webp',
         alt: 'Facebook page screenshot with a yellow agricultural equipment promotion',
       },
       {
         title: 'TikTok',
-        detail: 'I used short product demos and seasonal offers to reach agricultural buyers.',
+        badge: 'Short clips',
+        detail: 'I created short clips and ran TikTok ads, using product demos and seasonal offers to reach agricultural buyers.',
         src: '/images/agricultural-short-clip.webp',
         alt: 'Still from a vertical agricultural clip featuring a tractor',
       },
       {
         title: 'LinkedIn',
+        badge: 'Copywriting',
         src: '/images/internship-event-post.webp',
         alt: 'Public LinkedIn post about a staff sports event in Hong Kong',
         detail: 'I wrote posts and communicated with internal and external clients.',
       },
       {
         title: 'Instagram Reels',
+        badge: 'Reels',
         src: '/images/agricultural-content-example.webp',
         alt: 'Two people in green jackets in a still from the agricultural content section',
         detail: 'I published Reels. The still shown here comes from my agricultural content work.',
       },
     ],
     videos: [
-      { title: 'PHKA back-to-school blush challenge', platform: 'TikTok', src: '', alt: '', href: 'https://www.tiktok.com/@somnang_pan/video/7518601155857894674' },
-      { title: 'Femiina product introduction', platform: 'TikTok', src: '', alt: '', href: 'https://www.tiktok.com/@somnang_pan/video/7522451082363014418' },
-      { title: 'Christina’s model vlog', platform: 'Google Drive', src: '', alt: '', href: 'https://drive.google.com/file/d/13v_g_TqkvcrzjIZ8XbCLWlY-uExg5VFC/view?usp=sharing' },
+      { title: 'PHKA back-to-school blush challenge', platform: 'TikTok', src: '/images/phka-blush-thumbnail.jpg', href: 'https://www.tiktok.com/@somnang_pan/video/7518601155857894674' },
+      { title: 'Femiina product introduction', platform: 'TikTok', src: '/images/femiina-product-thumbnail.jpg', href: 'https://www.tiktok.com/@somnang_pan/video/7522451082363014418' },
+      { title: 'Christina’s model vlog', platform: 'Google Drive', src: '/images/christina-model-vlog-thumbnail.jpg', href: 'https://drive.google.com/file/d/13v_g_TqkvcrzjIZ8XbCLWlY-uExg5VFC/view?usp=sharing' },
     ],
   },
   experience: {
@@ -128,6 +129,8 @@ export const content = {
       {
         title: 'Digital Marketing Intern',
         place: 'Cambodia',
+        detail: 'I supported digital campaigns, content production, and promotional events in Cambodia.',
+        collapseOnMobile: true,
         bullets: [
           'Collected and reported competitor data to identify growth opportunities and refine sales strategies.',
           'Created trending, engaging content for social media platforms.',
@@ -155,9 +158,9 @@ export const content = {
   skills: {
     title: 'Skills',
     groups: [
-      { title: 'Marketing', chips: ['social media campaigns', 'Facebook & Meta ads', 'TikTok ads', 'competitor research', 'cost budgeting'] },
-      { title: 'Working tools', chips: ['Microsoft 365', 'Word', 'Excel', 'PowerPoint', 'Google Workspace'] },
-      { title: 'Editing tools', chips: ['CapCut (Global & Chinese)', 'Canva', 'Snapseed'] },
+      { title: 'Marketing', icon: 'megaphone', chips: ['Social media campaigns', 'Meta ads', 'TikTok ads', 'Competitor research', 'Cost budgeting'] },
+      { title: 'Working tools', icon: 'briefcase', chips: ['Microsoft 365', 'Word', 'Excel', 'PowerPoint', 'Google Workspace'] },
+      { title: 'Editing tools', icon: 'video', chips: ['CapCut (Global and Chinese)', 'Canva', 'Snapseed'] },
     ],
   },
   contact: {

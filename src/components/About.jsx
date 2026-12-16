@@ -56,9 +56,7 @@ const mobilePath = [
 
 export default function About() {
   return (
-    <Section id={ids.about} title={about.title} className="about" panel>
-      <p className="section__intro">{about.intro}</p>
-      <h3 className="about__highlights-title" id="career-highlights">{about.highlights.title}</h3>
+    <Section id={ids.about} title={about.highlights.title} className="about" panel>
       <div className="about__story">
         <svg
           className="about__track about__track--desktop"
@@ -80,7 +78,7 @@ export default function About() {
           <path d={mobilePath} />
           <path d="M 224 911 L 249 919 L 240 895" />
         </svg>
-        <ol className="about__timeline" role="list" aria-labelledby="career-highlights">
+        <ol className="about__timeline" id="career-highlights" role="list" aria-labelledby={`${ids.about}-heading`}>
           {about.highlights.cards.map(({ title, detail }, index) => {
             const { x, y, captionX } = storyStops[index];
             const mobile = mobileStops[index];
@@ -98,7 +96,7 @@ export default function About() {
               <li className="about__step" key={title} style={position}>
                 <span className="about__marker" aria-hidden="true">{index + 1}</span>
                 <article className="about__caption">
-                  <h4>{title}</h4>
+                  <h3>{title}</h3>
                   <p>{detail}</p>
                 </article>
               </li>

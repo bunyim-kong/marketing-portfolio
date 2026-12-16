@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { content } from '../data/content.js';
 import '../styles/Navbar.css';
 
-const { brand, ids, nav } = content;
+const { ids, nav } = content;
 
 export default function Navbar() {
   const [activeId, setActiveId] = useState('');
@@ -22,7 +22,7 @@ export default function Navbar() {
         else visible.delete(entry.target.id);
       }
       const current = sectionIds.findLast((id) => visible.has(id));
-      if (current) setActiveId(current === ids.hero ? '' : current);
+      setActiveId(current === ids.hero ? '' : (current ?? ''));
     }, { rootMargin: '-40% 0px -55% 0px' });
 
     for (const id of sectionIds) {
@@ -36,7 +36,7 @@ export default function Navbar() {
   useEffect(() => {
     if (!isOpen) return;
 
-    const desktop = window.matchMedia('(min-width: 640px)');
+    const desktop = window.matchMedia('(min-width: 760px)');
     const closeOnDesktop = (event) => {
       if (event.matches) setIsOpen(false);
     };
@@ -59,6 +59,7 @@ export default function Navbar() {
     return nav.links.map(({ id, label }) => (
       <li key={id}>
         <a
+          className={id === ids.contact ? 'navbar__contact' : undefined}
           href={`#${id}`}
           aria-current={activeId === id ? 'location' : undefined}
           onClick={isMobile ? () => setIsOpen(false) : undefined}
@@ -73,9 +74,7 @@ export default function Navbar() {
     <header className="site-header">
       <div className="container">
         <nav className="navbar" aria-label={nav.label}>
-          <a className="navbar__logo" href={`#${ids.top}`} aria-label={brand.backToTop} onClick={() => setIsOpen(false)}>
-            {brand.initials}
-          </a>
+          <a className="navbar__logo" href={content.contact.links[0].href}>{content.contact.links[0].value}</a>
           <ul className="navbar__links">{renderLinks()}</ul>
           <button
             type="button"
@@ -86,6 +85,7 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
           >
             {nav.menu}
+            <span className="navbar__menu-icon" aria-hidden="true" />
           </button>
           <ul id={mobileLinksId} className="navbar__dropdown" hidden={!isOpen}>
             {renderLinks(true)}

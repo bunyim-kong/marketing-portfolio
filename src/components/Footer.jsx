@@ -7,6 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container">
         <p>{content.footer}</p>
+        <a href={`#${content.ids.top}`}>Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
   );

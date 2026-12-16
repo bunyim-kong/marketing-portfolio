@@ -32,9 +32,8 @@
 }
 
 .media--portrait {
-  aspect-ratio: 4 / 5;
-  border: 1px solid var(--line);
-  border-radius: 200px 200px var(--card-radius) var(--card-radius);
+  aspect-ratio: 1;
+  border-radius: 3px;
 }
 
 .media--portrait.media--placeholder {
@@ -43,12 +42,11 @@
     linear-gradient(150deg, color-mix(in srgb, var(--accent) 12%, var(--panel)), var(--panel));
 }
 
-/* An inset arch keeps the portrait frame recognizable before the photo is added. */
 .media--portrait.media--placeholder::before {
   position: absolute;
   inset: 13px;
   border: 1px solid color-mix(in srgb, var(--accent) 23%, var(--line));
-  border-radius: 190px 190px 10px 10px;
+  border-radius: 2px;
   content: "";
 }
 

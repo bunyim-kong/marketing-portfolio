@@ -9,7 +9,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--panel);
   color: var(--ink);
   font: 1rem / 1.6 var(--sans);
 }
@@ -19,14 +19,24 @@ h1, h2, h3, h4, p, dl, dd, figure {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display, var(--sans));
+  font-weight: var(--heading-weight, 700);
   line-height: 1.13;
 }
 
 a {
   color: inherit;
   text-underline-offset: 0.24em;
+}
+
+@media (hover: hover) {
+  :is(.about__next, .experience, .footer) a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+:is(.about__next, .experience, .footer) a:active {
+  background-color: var(--surface-pressed);
 }
 
 button {

@@ -1,87 +1,216 @@
+.work {
+  --work-surface: #f1eeea;
+  --work-media: #e1dcd3;
+  --work-radius: clamp(20px, 3vw, 40px);
+  background: var(--work-surface);
+  border-radius: var(--curve);
+}
+
 .work__screenshots {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+}
+
+.work .tile {
+  padding: clamp(14px, 1.9vw, 24px);
+  border: 0;
+  border-radius: var(--work-radius);
+}
+
+.work .tile .media {
+  border: 0;
+  border-radius: calc(var(--work-radius) * .7);
+  background: var(--work-media);
 }
 
 .work__screenshots .tile {
-  display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
-  align-items: stretch;
-  overflow: hidden;
-  background: #fbf8f4;
+  position: relative;
+  padding: 0;
+  background: transparent;
 }
 
-.work__screenshots .media {
-  min-height: 210px;
-  aspect-ratio: auto;
-  border: 0;
-  border-radius: 0;
-  background: #e8ded2;
+.work__screenshots .tile .media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--work-radius);
 }
 
 .work__screenshots .media img {
-  padding: 12px;
+  object-fit: cover;
+  object-position: center 40%;
 }
 
-.work__screenshots .tile__caption {
-  align-self: center;
-  padding: clamp(16px, 2.2vw, 28px);
+.work .tile__caption {
+  padding: clamp(14px, 1.5vw, 22px) 0 2px;
+}
+
+.work .tile__title {
+  font-weight: 500;
+  letter-spacing: -.045em;
 }
 
 .work__screenshots .tile__title {
-  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.125rem, 1.65vw, 1.375rem);
+  letter-spacing: -.035em;
+}
+
+.work__screenshots .tile__detail {
+  font-size: .9rem;
+}
+
+.work__screenshots .tile:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.work__screenshots .tile__badge {
+  position: absolute;
+  inset: clamp(10px, 1.4vw, 18px) auto auto clamp(10px, 1.4vw, 18px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: .75rem;
+}
+
+.work__screenshots .tile__badge svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 .work__film-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
   align-items: start;
-  margin-top: 40px;
-  padding: clamp(20px, 4vw, 46px);
-  border-radius: var(--card-radius);
-  background: #382c29;
-  color: #fff8ef;
+  gap: clamp(18px, 4vw, 56px);
+  margin-top: clamp(44px, 7vw, 92px);
+  padding: clamp(16px, 4vw, 44px);
+  border: 1px solid #e3dfd8;
+  border-radius: var(--work-radius);
+  background: #eae4db;
+  color: #272725;
 }
 
 .work__film-list h3 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  max-width: 10ch;
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
 }
 
-.work__film-list ul { list-style: none; margin: 0; padding: 0; }
-.work__film-list li + li { border-top: 1px solid #695751; }
-.work__film-list a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 0;
-  text-decoration: none;
+.work__film-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.work__film-list small { color: #eacdbd; }
-.work__film-list a:hover span:nth-child(2) { text-decoration: underline; }
-.work__play {
-  width: 34px;
-  height: 34px;
+
+.work__film-list li + li {
+  border-top: 1px solid #dedad3;
+}
+
+.work__video-link {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(84px, 22vw, 120px)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 2vw, 18px);
+  padding: 8px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.work__video-thumbnail {
+  position: relative;
   display: grid;
   place-items: center;
-  border: 1px solid #ad9283;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 9px;
+  background: var(--work-media);
+}
+
+.work__video-thumbnail img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work__video-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  aspect-ratio: 1;
   border-radius: 50%;
-  font-size: .8rem;
+  background: #fff;
 }
 
-@media (width < 850px) {
-  .work__screenshots .tile { grid-template-columns: 1fr; }
-  .work__screenshots .media { min-height: 0; aspect-ratio: 4 / 3; }
+.work__video-play::after {
+  content: '';
+  margin-inline-start: 2px;
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid #272725;
 }
 
-@media (width < 640px) {
-  .work__screenshots, .work__film-list { grid-template-columns: minmax(0, 1fr); }
-  .work__screenshots .tile { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
-  .work__screenshots .media { aspect-ratio: auto; min-height: 150px; }
-  .work__film-list h3 { max-width: none; }
-  .work__film-list a { grid-template-columns: auto minmax(0,1fr); gap: 0 12px; }
-  .work__film-list small { grid-column: 2; }
+.work__video-title,
+.work__video-platform {
+  display: block;
+  line-height: 1.35;
+}
+
+.work__video-title { font-size: 1rem; font-weight: 600; }
+.work__video-platform { margin-top: 4px; color: var(--muted); font-size: .8125rem; }
+
+@media (hover: hover) {
+  .work__video-link:hover { background: #e0d9cf; }
+}
+
+.work__video-link:active { background: #d8d0c4; }
+
+@media (width < 900px) {
+  .work__screenshots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width < 768px) {
+  .work__film-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (width < 620px) {
+  .work__screenshots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .work__screenshots .tile {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(82px, 28vw, 140px)) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(12px, 4vw, 24px);
+    padding-block: 16px;
+    border-radius: 0;
+  }
+
+  .work__screenshots .tile + .tile {
+    border-top: 1px solid var(--line);
+  }
+
+  .work__screenshots .tile .media { border-radius: 14px; }
+  .work__screenshots .tile__caption { padding: 0; }
+
+  .work__screenshots .tile__badge {
+    position: static;
+    gap: 5px;
+    margin-bottom: 6px;
+    padding: 3px 8px;
+  }
+
+  .work__screenshots .tile__badge svg {
+    width: .8125rem;
+    height: .8125rem;
+  }
+
+  .work__screenshots .tile__detail { line-height: 1.45; }
 }

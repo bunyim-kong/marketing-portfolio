@@ -2,7 +2,7 @@
   position: sticky;
   z-index: 5;
   top: 0;
-  padding-top: 16px;
+  background: var(--panel);
 }
 
 .navbar {
@@ -10,26 +10,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
-  padding-inline: 9px 20px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--panel) 91%, transparent);
-  backdrop-filter: blur(16px);
-  box-shadow: var(--shadow);
+  gap: 24px;
+  min-height: 72px;
 }
 
 .navbar__logo {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
   flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 1.1rem var(--serif);
-  letter-spacing: -0.05em;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  letter-spacing: -0.035em;
   text-decoration: none;
 }
 
@@ -42,73 +33,95 @@
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 3vw, 36px);
+  gap: clamp(4px, 1.1vw, 16px);
 }
 
 .navbar__links a, .navbar__dropdown a, .navbar__menu {
-  color: var(--muted);
+  display: block;
+  padding: 10px 14px;
+  border-radius: 100px;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 650;
   text-decoration: none;
 }
 
-.navbar__links a {
-  display: block;
-  padding-block: 10px;
+.navbar__links .navbar__contact {
+  padding-inline: 19px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  background: var(--soft);
 }
 
-.navbar a[aria-current="location"], .navbar a:hover, .navbar__menu:hover {
-  color: var(--accent-hover);
+.navbar :is(a, button) {
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.navbar a[aria-current="location"] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.43em;
+.navbar__logo {
+  margin-inline-start: -8px;
+  padding: 6px 8px;
+  border-radius: 8px;
 }
 
-.navbar .navbar__logo:hover {
-  background: var(--accent-hover);
+@media (hover: hover) {
+  .navbar :is(a, button):hover {
+    background-color: var(--surface-hover);
+  }
+}
+
+.navbar :is(a, button):active {
+  background-color: var(--surface-pressed);
+}
+
+.navbar a[aria-current="location"],
+.navbar .navbar__menu[aria-expanded="true"] {
+  background-color: var(--ink);
   color: var(--on-accent);
+}
+
+.navbar a[aria-current="location"]:active,
+.navbar .navbar__menu[aria-expanded="true"]:active {
+  background-color: var(--accent);
 }
 
 .navbar__menu, .navbar__dropdown {
   display: none;
 }
 
-@media (width < 640px) {
-  .navbar {
-    padding-right: 9px;
-  }
-
-  .navbar__links {
-    display: none;
-  }
+@media (width < 760px) {
+  .navbar { min-height: 64px; }
+  .navbar__links { display: none; }
 
   .navbar__menu {
-    display: block;
-    padding: 8px 10px;
-    border: 0;
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding-inline: 13px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
     background: transparent;
+    color: var(--ink);
     cursor: pointer;
+  }
+
+  .navbar__menu-icon {
+    width: 14px;
+    height: 7px;
+    border-block: 1px solid currentColor;
   }
 
   .navbar__dropdown {
     position: absolute;
-    inset: calc(100% + 8px) -1px auto;
+    inset: calc(100% + 1px) 0 auto;
     display: grid;
-    gap: 2px;
-    padding: 8px;
+    padding: 4px 16px 12px;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--panel);
+    background: var(--bg);
     box-shadow: var(--shadow-lift);
   }
 
-  .navbar__dropdown a {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 7px;
-  }
+  .navbar__dropdown { gap: 4px; }
+  .navbar__dropdown a { min-height: 44px; border-radius: 10px; }
 }
+
+.navbar__logo { font-size: .85rem; font-weight: 550; }
